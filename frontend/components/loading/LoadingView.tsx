@@ -1,12 +1,13 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { LOADING_PHASES, useSummarizer } from "@/context/SummarizerContext";
+import { loadingPhasesFor, useSummarizer } from "@/context/SummarizerContext";
 import ResultSkeleton from "./ResultSkeleton";
 
 export default function LoadingView() {
-  const { selectedMethod, ratio, loadingPhase } = useSummarizer();
-  const progress = Math.round((loadingPhase / LOADING_PHASES.length) * 100);
+  const { methodId, selectedMethod, ratio, loadingPhase } = useSummarizer();
+  const phases = loadingPhasesFor(methodId);
+  const progress = Math.round((loadingPhase / phases.length) * 100);
 
   return (
     <div className="flex flex-col gap-6">
@@ -32,7 +33,7 @@ export default function LoadingView() {
         </div>
 
         <ul className="flex flex-col gap-2.5">
-          {LOADING_PHASES.map((phase, index) => (
+          {phases.map((phase, index) => (
             <li
               key={phase}
               className={`flex items-center gap-2.5 text-sm ${index <= loadingPhase ? "text-gray-900" : "text-gray-500"}`}

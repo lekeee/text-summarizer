@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from app.config import settings
@@ -9,11 +10,13 @@ client = TestClient(app)
 TOO_MANY_WORDS = settings.max_pages * settings.words_per_page + 1
 
 
-def test_summarize_returns_summary_scores_and_stats():
-    response = client.post("/api/summarize", json={"text": ARTICLE, "method": "textrank", "ratio": 30})
+@pytest.mark.parametrize("method", ["textrank", "submodular"])
+def test_summarize_returns_summary_scores_and_stats(method):
+    response = client.post("/api/summarize", json={"text": ARTICLE, "method": method, "ratio": 30})
     body = response.json()
 
     assert response.status_code == 200
+    assert body["method"] == method
     assert body["summary"] == " ".join(s["text"] for s in body["sentences"] if s["selected"])
     assert body["stats"]["original_sentences"] == 13
     assert body["stats"]["summary_sentences"] == 4
@@ -28,7 +31,7 @@ def test_cyrillic_text_is_summarized_in_latin():
 
 
 def test_unavailable_method_is_rejected():
-    response = client.post("/api/summarize", json={"text": ARTICLE, "method": "metoda-2"})
+    response = client.post("/api/summarize", json={"text": ARTICLE, "method": "metoda-3"})
 
     assert response.status_code == 400
 

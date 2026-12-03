@@ -1,5 +1,6 @@
 from app.schemas.methods import SummaryMethod
 from app.services.summarizers.base import Summarizer
+from app.services.summarizers.submodular import SubmodularSummarizer
 from app.services.summarizers.textrank import TextRankSummarizer
 
 METHODS = [
@@ -11,11 +12,11 @@ METHODS = [
         available=True,
     ),
     SummaryMethod(
-        id="metoda-2",
-        name="Metoda 2",
-        description="Biće dodata kasnije.",
-        kind=None,
-        available=False,
+        id="submodular",
+        name="Submodularna optimizacija",
+        description="Bira skup rečenica koji pokriva sve teme teksta, bez ponavljanja istih informacija.",
+        kind="ekstraktivni",
+        available=True,
     ),
     SummaryMethod(
         id="metoda-3",
@@ -28,6 +29,7 @@ METHODS = [
 
 SUMMARIZERS: dict[str, Summarizer] = {
     "textrank": TextRankSummarizer(),
+    "submodular": SubmodularSummarizer(),
 }
 
 

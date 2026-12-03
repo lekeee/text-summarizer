@@ -1,6 +1,11 @@
-import { Hourglass, Waypoints } from "lucide-react";
+import { Hourglass, Layers, Waypoints, type LucideIcon } from "lucide-react";
 import { capitalize } from "@/lib/format";
 import type { SummaryMethod } from "@/types/summary";
+
+const METHOD_ICONS: Record<string, LucideIcon> = {
+  textrank: Waypoints,
+  submodular: Layers,
+};
 
 interface MethodCardProps {
   method: SummaryMethod;
@@ -10,6 +15,7 @@ interface MethodCardProps {
 
 export default function MethodCard({ method, selected, onSelect }: MethodCardProps) {
   const tag = method.kind ? capitalize(method.kind) : "Uskoro";
+  const Icon = METHOD_ICONS[method.id] ?? Waypoints;
 
   return (
     <button
@@ -29,7 +35,7 @@ export default function MethodCard({ method, selected, onSelect }: MethodCardPro
             method.available ? "bg-brand-100 text-brand-600" : "bg-gray-100 text-gray-500"
           }`}
         >
-          {method.available ? <Waypoints size={24} /> : <Hourglass size={22} />}
+          {method.available ? <Icon size={24} /> : <Hourglass size={22} />}
         </span>
         <span
           className={`flex size-5 items-center justify-center rounded-full border-[1.5px] ${

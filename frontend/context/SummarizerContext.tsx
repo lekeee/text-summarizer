@@ -16,12 +16,19 @@ export interface UploadState {
   message: string;
 }
 
-export const LOADING_PHASES = [
-  "Delim tekst na rečenice",
-  "Svodim reči na koren",
-  "Gradim graf sličnosti",
-  "Rangiram rečenice (PageRank)",
-];
+const LOADING_PHASES: Record<string, string[]> = {
+  textrank: ["Delim tekst na rečenice", "Svodim reči na koren", "Gradim graf sličnosti", "Rangiram rečenice (PageRank)"],
+  submodular: [
+    "Delim tekst na rečenice",
+    "Računam TF-IDF vektore",
+    "Grupišem rečenice po temama",
+    "Biram rečenice bez ponavljanja",
+  ],
+};
+
+export function loadingPhasesFor(methodId: string) {
+  return LOADING_PHASES[methodId] ?? LOADING_PHASES.textrank;
+}
 
 const PHASE_DURATION_MS = 350;
 const SLOW_SERVER_MS = 3000;
@@ -129,7 +136,7 @@ function useSummarizerState() {
   }
 
   async function playLoadingPhases() {
-    for (let phase = 1; phase <= LOADING_PHASES.length; phase++) {
+    for (let phase = 1; phase <= loadingPhasesFor(methodId).length; phase++) {
       await wait(PHASE_DURATION_MS);
       setLoadingPhase(phase);
     }
