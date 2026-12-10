@@ -82,7 +82,7 @@ export default function SummaryCard({ summary, methodName, methodTag, ratio }: S
       </div>
 
       <div className="relative overflow-hidden" style={collapsed ? { maxHeight: COLLAPSED_HEIGHT } : undefined}>
-        <p id="summary-text" ref={content} className="p-6 text-base leading-[1.8] text-gray-800">
+        <p id="summary-text" ref={content} className="whitespace-pre-line p-6 text-base leading-[1.8] text-gray-800">
           {summary}
         </p>
 

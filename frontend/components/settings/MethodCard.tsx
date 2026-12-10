@@ -1,10 +1,11 @@
-import { Hourglass, Layers, Waypoints, type LucideIcon } from "lucide-react";
+import { Hourglass, Layers, Sparkles, Waypoints, type LucideIcon } from "lucide-react";
 import { capitalize } from "@/lib/format";
 import type { SummaryMethod } from "@/types/summary";
 
 const METHOD_ICONS: Record<string, LucideIcon> = {
   textrank: Waypoints,
   submodular: Layers,
+  llm: Sparkles,
 };
 
 interface MethodCardProps {

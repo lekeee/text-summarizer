@@ -1,5 +1,9 @@
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Protocol, runtime_checkable
+
+
+class SummarizationError(Exception):
+    pass
 
 
 @dataclass(frozen=True)
@@ -12,6 +16,11 @@ class RankedSentence:
 
 class Summarizer(Protocol):
     def rank(self, sentences: list[str], ratio: int) -> list[RankedSentence]: ...
+
+
+@runtime_checkable
+class AbstractiveSummarizer(Protocol):
+    def summarize(self, text: str, ratio: int) -> str: ...
 
 
 def sentences_to_keep(total: int, ratio: int) -> int:

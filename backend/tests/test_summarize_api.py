@@ -31,7 +31,7 @@ def test_cyrillic_text_is_summarized_in_latin():
 
 
 def test_unavailable_method_is_rejected():
-    response = client.post("/api/summarize", json={"text": ARTICLE, "method": "metoda-3"})
+    response = client.post("/api/summarize", json={"text": ARTICLE, "method": "nepostojeci"})
 
     assert response.status_code == 400
 

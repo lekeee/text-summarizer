@@ -24,6 +24,7 @@ const LOADING_PHASES: Record<string, string[]> = {
     "Grupišem rečenice po temama",
     "Biram rečenice bez ponavljanja",
   ],
+  llm: ["Pripremam tekst", "Šaljem tekst modelu", "Model čita dokument", "Model piše sažetak"],
 };
 
 export function loadingPhasesFor(methodId: string) {

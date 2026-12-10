@@ -27,6 +27,23 @@ def test_does_not_split_after_ordinal_numbers_and_initials():
     ]
 
 
+def test_does_not_split_after_language_abbreviations():
+    text = "Dunav (nem. Donau, engl. Danube) je reka. Pčela (lat. Apis mellifera) pravi med."
+    assert split_sentences(text) == [
+        "Dunav (nem. Donau, engl. Danube) je reka.",
+        "Pčela (lat. Apis mellifera) pravi med.",
+    ]
+
+
+def test_year_at_start_of_sentence_stays_with_it():
+    text = "Rat je počeo. 1807. Srbi su oslobodili Beograd. Godine 1969. Internet je nastao."
+    assert split_sentences(text) == [
+        "Rat je počeo.",
+        "1807. Srbi su oslobodili Beograd.",
+        "Godine 1969. Internet je nastao.",
+    ]
+
+
 def test_paragraph_without_period_is_separate_sentence():
     text = "Uvod\n\nOvaj rad se bavi\nsažimanjem teksta."
     assert split_sentences(text) == ["Uvod", "Ovaj rad se bavi sažimanjem teksta."]

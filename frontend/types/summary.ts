@@ -22,12 +22,19 @@ export interface SummaryStats {
   summary_sentences: number;
 }
 
+export interface SummaryQuality {
+  redundancy: number;
+  coverage: number;
+  novel_bigrams: number;
+}
+
 export interface SummaryResult {
   method: string;
   ratio: number;
   summary: string;
   sentences: SentenceScore[];
   stats: SummaryStats;
+  quality: SummaryQuality;
   elapsed_ms: number;
 }
 

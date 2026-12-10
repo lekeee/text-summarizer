@@ -32,6 +32,9 @@
   --color-danger-600: #d92d20;
   --color-danger-700: #b42318;
 
+  --color-success-50: #ecfdf3;
+  --color-success-700: #067647;
+
   --shadow-xs: var(--xs-shadow);
   --shadow-tab: var(--tab-shadow);
   --shadow-panel: var(--panel-shadow);
@@ -90,6 +93,12 @@
   --focus-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-gray-900);
   --skeleton: #eceef2;
   --skeleton-shine: #f7f8fa;
+
+  --color-method-lead: #667085;
+  --color-method-random: #98a2b3;
+  --color-method-textrank: #f79009;
+  --color-method-submodular: #2463eb;
+  --color-method-llm: #7a5af8;
 }
 
 .dark {
@@ -119,6 +128,15 @@
   --color-danger-50: #2a1616;
   --color-danger-600: #f0544a;
   --color-danger-700: #ff9b93;
+
+  --color-success-50: #0f2a1d;
+  --color-success-700: #75e0a7;
+
+  --color-method-lead: #a3aec0;
+  --color-method-random: #5d6b82;
+  --color-method-textrank: #fdb022;
+  --color-method-submodular: #3d7bf5;
+  --color-method-llm: #9b8afb;
 
   --xs-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   --tab-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);

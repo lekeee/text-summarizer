@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import { capitalize, formatDecimal, formatReadingTime } from "@/lib/format";
 import type { SummaryMethod, SummaryResult } from "@/types/summary";
 import CompressionDonut from "./CompressionDonut";
+import QualityPanel from "./QualityPanel";
 import SentenceMap from "./SentenceMap";
 import StatTile from "./StatTile";
 import SummaryCard from "./SummaryCard";
@@ -68,7 +69,9 @@ export default function ResultView({ result, method, onEditSettings, onRestart }
         </aside>
       </div>
 
-      <SentenceMap sentences={result.sentences} />
+      <QualityPanel quality={result.quality} />
+
+      {method?.kind !== "apstraktivni" && <SentenceMap sentences={result.sentences} />}
     </div>
   );
 }

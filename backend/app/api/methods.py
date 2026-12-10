@@ -1,11 +1,11 @@
 from fastapi import APIRouter
 
 from app.schemas.methods import SummaryMethod
-from app.services.summarizers.registry import METHODS
+from app.services.summarizers.registry import list_methods
 
 router = APIRouter(tags=["metode"])
 
 
 @router.get("/methods", response_model=list[SummaryMethod])
-def list_methods() -> list[SummaryMethod]:
-    return METHODS
+def get_methods() -> list[SummaryMethod]:
+    return list_methods()

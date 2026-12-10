@@ -1,3 +1,4 @@
+import type { EvaluationReport } from "@/types/evaluation";
 import type { ExtractedDocument, SummaryMethod, SummaryResult } from "@/types/summary";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api";
@@ -34,6 +35,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function getMethods(): Promise<SummaryMethod[]> {
   return request("/methods");
+}
+
+export function getEvaluation(): Promise<EvaluationReport> {
+  return request("/evaluation");
 }
 
 export function summarize(text: string, method: string, ratio: number): Promise<SummaryResult> {

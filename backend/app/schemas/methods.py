@@ -8,4 +8,4 @@ class SummaryMethod(BaseModel):
     name: str
     description: str
     kind: Literal["ekstraktivni", "apstraktivni"] | None
-    available: bool
+    available: bool = False

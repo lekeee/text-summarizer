@@ -30,10 +30,17 @@ class SummaryStats(BaseModel):
     summary_sentences: int
 
 
+class SummaryQuality(BaseModel):
+    redundancy: float
+    coverage: float
+    novel_bigrams: float
+
+
 class SummarizeResponse(BaseModel):
     method: str
     ratio: int
     summary: str
     sentences: list[SentenceScore]
     stats: SummaryStats
+    quality: SummaryQuality
     elapsed_ms: int
