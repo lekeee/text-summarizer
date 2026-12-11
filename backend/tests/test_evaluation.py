@@ -1,12 +1,11 @@
 import json
 
-import pytest
 from fastapi.testclient import TestClient
 
 from app.api import evaluation
 from app.main import app
 from evaluation.baselines import LeadSummarizer, RandomSummarizer
-from evaluation.report import count_wins, holm
+from evaluation.report import count_wins
 from tests.sample_texts import ARTICLE
 
 client = TestClient(app)
@@ -27,10 +26,6 @@ def test_random_is_repeatable_for_same_seed():
 
     assert len(first) == 3
     assert first == selected(RandomSummarizer(seed=1).rank(SENTENCES, 30))
-
-
-def test_holm_correction():
-    assert holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
 
 
 def test_wins_respect_metric_direction():

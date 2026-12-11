@@ -6,7 +6,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 from app.nlp.stemmer import stem
 from app.nlp.stopwords import load_stopwords
 from app.nlp.tokenizer import split_words
-from app.services.summarizers.base import RankedSentence, build_ranking, sentences_to_keep
+from app.services.summarizers.base import RankedSentence, build_ranking, word_budget
+from app.services.text_stats import count_words
 
 
 class SubmodularSummarizer:
@@ -20,8 +21,8 @@ class SubmodularSummarizer:
         vectors = self._tfidf_vectors(sentences)
         similarity = cosine_similarity(vectors)
         clusters = self._cluster(vectors)
-        keep = sentences_to_keep(len(sentences), ratio)
-        scores, selected = self._greedy_select(similarity, clusters, keep)
+        lengths = np.array([count_words(sentence) for sentence in sentences])
+        scores, selected = self._greedy_select(similarity, clusters, lengths, word_budget(sentences, ratio))
         return build_ranking(sentences, scores, selected)
 
     def _terms(self, sentence: str) -> list[str]:
@@ -40,7 +41,9 @@ class SubmodularSummarizer:
             return np.zeros(count, dtype=int)
         return KMeans(n_clusters=cluster_count, n_init=10, random_state=0).fit_predict(vectors)
 
-    def _greedy_select(self, similarity: np.ndarray, clusters: np.ndarray, keep: int) -> tuple[list[float], set[int]]:
+    def _greedy_select(
+        self, similarity: np.ndarray, clusters: np.ndarray, lengths: np.ndarray, budget: int
+    ) -> tuple[list[float], set[int]]:
         count = len(similarity)
         alpha = min(1.0, self.saturation / count)
         limit = alpha * similarity.sum(axis=1)
@@ -58,11 +61,17 @@ class SubmodularSummarizer:
 
         scores = np.zeros(count)
         selected: list[int] = []
+        used = 0
 
-        for _ in range(keep):
+        while len(selected) < count:
             candidates = gains()
             candidates[selected] = -np.inf
+            if selected:
+                candidates[(lengths == 0) | (used + lengths > budget)] = -np.inf
             best = int(np.argmax(candidates))
+            if candidates[best] == -np.inf:
+                break
+            used += lengths[best]
             scores[best] = candidates[best]
             selected.append(best)
             coverage += similarity[:, best]

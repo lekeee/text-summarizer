@@ -3,8 +3,6 @@ import type { EvaluationMetric, MethodId, MetricId } from "@/types/evaluation";
 
 const PERCENT_METRICS: MetricId[] = ["coverage", "novel_bigrams", "length_ratio"];
 
-export const SIGNIFICANCE_LEVEL = 0.05;
-
 export function methodColor(method: MethodId): string {
   return `var(--color-method-${method})`;
 }
@@ -17,10 +15,6 @@ export function formatMetric(metric: MetricId, value: number): string {
     return `${formatDecimal(value * 100, 0)}%`;
   }
   return formatDecimal(value, 3);
-}
-
-export function formatP(value: number): string {
-  return value < 0.001 ? "< 0,001" : formatDecimal(value, 3);
 }
 
 export function directionHint(metric: EvaluationMetric): string {

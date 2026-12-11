@@ -11,7 +11,7 @@ import DocumentExplorer from "./DocumentExplorer";
 import MetricBars from "./MetricBars";
 import MetricsTable from "./MetricsTable";
 import RatioChart from "./RatioChart";
-import SignificanceTable from "./SignificanceTable";
+import WinsTable from "./WinsTable";
 
 function leader(report: EvaluationReport, metricId: MetricId, label: string) {
   const metric = report.metrics.find((item) => item.id === metricId)!;
@@ -52,8 +52,8 @@ export default function EvaluationApp() {
         <div className="flex max-w-[760px] flex-col gap-2 pt-2">
           <h1 className="text-[clamp(26px,3.5vw,34px)] font-bold tracking-tight">Evaluacija metoda</h1>
           <p className="text-base leading-relaxed text-gray-600">
-            Svaka metoda je sažela isti skup tekstova sa srpske Vikipedije i iz novinskih članaka, a sažeci su
-            upoređeni sa referentnim sažecima koje je napisao čovek. Lead-k i Random su osnovne (baseline) metode
+            Svaka metoda je sažela isti skup tekstova na srpskom jeziku, a sažeci su upoređeni sa referentnim
+            sažecima koje je napisao čovek. Lead-k i Random su osnovne (baseline) metode
             za poređenje.
           </p>
         </div>
@@ -91,7 +91,7 @@ export default function EvaluationApp() {
               <RatioChart report={report} />
             </div>
 
-            <SignificanceTable report={report} />
+            <WinsTable report={report} />
             <DocumentExplorer report={report} />
           </div>
         )}

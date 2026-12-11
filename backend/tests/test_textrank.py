@@ -1,5 +1,6 @@
 from app.nlp.tokenizer import split_sentences
-from app.services.summarizers.base import sentences_to_keep
+from app.services.summarizers.base import word_budget
+from app.services.text_stats import count_words
 from app.services.summarizers.textrank import TextRankSummarizer
 from tests.sample_texts import ARTICLE
 
@@ -15,20 +16,25 @@ def test_every_sentence_gets_a_score_between_zero_and_one():
     assert max(s.score for s in ranked) == 1
 
 
-def test_selects_number_of_sentences_by_ratio():
+def test_summary_stays_within_word_budget():
     sentences = split_sentences(ARTICLE)
 
     for ratio in (10, 30, 60):
         ranked = summarizer.rank(sentences, ratio)
-        assert sum(s.selected for s in ranked) == sentences_to_keep(len(sentences), ratio)
+        used = sum(count_words(s.text) for s in ranked if s.selected)
+        assert 0 < used <= word_budget(sentences, ratio)
 
 
-def test_selected_sentences_have_highest_scores():
-    ranked = summarizer.rank(split_sentences(ARTICLE), ratio=30)
+def test_skipped_better_sentences_do_not_fit_budget():
+    sentences = split_sentences(ARTICLE)
+    ranked = summarizer.rank(sentences, ratio=30)
+    used = sum(count_words(s.text) for s in ranked if s.selected)
     lowest_selected = min(s.score for s in ranked if s.selected)
-    highest_skipped = max(s.score for s in ranked if not s.selected)
+    budget = word_budget(sentences, 30)
 
-    assert lowest_selected >= highest_skipped
+    for s in ranked:
+        if not s.selected and s.score > lowest_selected:
+            assert used + count_words(s.text) > budget
 
 
 def test_single_sentence_is_its_own_summary():

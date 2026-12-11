@@ -19,8 +19,7 @@ def test_summarize_returns_summary_scores_and_stats(method):
     assert body["method"] == method
     assert body["summary"] == " ".join(s["text"] for s in body["sentences"] if s["selected"])
     assert body["stats"]["original_sentences"] == 13
-    assert body["stats"]["summary_sentences"] == 4
-    assert body["stats"]["summary_words"] < body["stats"]["original_words"]
+    assert 0 < body["stats"]["summary_words"] <= round(body["stats"]["original_words"] * 0.3)
 
 
 def test_cyrillic_text_is_summarized_in_latin():

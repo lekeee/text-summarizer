@@ -1,7 +1,5 @@
 from statistics import mean
 
-from scipy.stats import friedmanchisquare, wilcoxon
-
 METHODS = [
     {"id": "lead", "name": "Lead-k", "kind": "baseline", "description": "Prvih k rečenica teksta."},
     {"id": "random", "name": "Random", "kind": "baseline", "description": "k nasumičnih rečenica, prosek 10 ponavljanja."},
@@ -66,7 +64,7 @@ METRICS = [
     },
 ]
 
-TESTED_METRICS = ("rouge1", "rouge2", "rougeL", "redundancy", "coverage")
+COMPARED_METRICS = ("rouge1", "rouge2", "rougeL", "redundancy", "coverage")
 RATIO_METRICS = ("redundancy", "coverage", "novel_bigrams", "length_ratio", "elapsed_ms")
 PAIRS = [
     ("submodular", "textrank"),
@@ -75,6 +73,9 @@ PAIRS = [
     ("textrank", "lead"),
     ("submodular", "lead"),
     ("llm", "lead"),
+    ("textrank", "random"),
+    ("submodular", "random"),
+    ("llm", "random"),
 ]
 
 HIGHER_IS_BETTER = {metric["id"]: metric["higher_is_better"] for metric in METRICS}
@@ -108,12 +109,9 @@ def build_report(rows: list[dict], documents: list[dict], reference_ratio: int, 
             }
             for method in method_ids
         },
-        "friedman": {
-            metric: friedman([values(method, metric, scored) for method in method_ids]) for metric in TESTED_METRICS
-        },
         "pairs": [
             pair
-            for metric in TESTED_METRICS
+            for metric in COMPARED_METRICS
             for pair in compare_pairs(metric, {method: values(method, metric, scored) for method in method_ids})
         ],
         "documents": [
@@ -134,45 +132,16 @@ def build_report(rows: list[dict], documents: list[dict], reference_ratio: int, 
     }
 
 
-def friedman(groups: list[list[float]]) -> dict:
-    try:
-        statistic, p_value = friedmanchisquare(*groups)
-    except ValueError:
-        return {"statistic": 0.0, "p": 1.0}
-    return {"statistic": round(float(statistic), 4), "p": round(float(p_value), 6)}
-
-
 def compare_pairs(metric: str, values: dict[str, list[float]]) -> list[dict]:
-    raw = [paired_test(values[first], values[second]) for first, second in PAIRS]
-    adjusted = holm(raw)
     return [
         {
             "metric": metric,
             "first": first,
             "second": second,
-            "p": round(p_value, 6),
-            "p_adjusted": round(p_adjusted, 6),
             **count_wins(values[first], values[second], HIGHER_IS_BETTER[metric]),
         }
-        for (first, second), p_value, p_adjusted in zip(PAIRS, raw, adjusted)
+        for first, second in PAIRS
     ]
-
-
-def paired_test(first: list[float], second: list[float]) -> float:
-    try:
-        return float(wilcoxon(first, second).pvalue)
-    except ValueError:
-        return 1.0
-
-
-def holm(p_values: list[float]) -> list[float]:
-    count = len(p_values)
-    adjusted = [0.0] * count
-    running = 0.0
-    for rank, index in enumerate(sorted(range(count), key=p_values.__getitem__)):
-        running = max(running, min(1.0, (count - rank) * p_values[index]))
-        adjusted[index] = running
-    return adjusted
 
 
 def count_wins(first: list[float], second: list[float], higher_is_better: bool) -> dict:

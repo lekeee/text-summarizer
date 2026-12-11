@@ -26,12 +26,10 @@ export interface EvaluationMetric {
 
 export type MetricValues = Record<MetricId, number>;
 
-export interface PairTest {
+export interface PairComparison {
   metric: MetricId;
   first: MethodId;
   second: MethodId;
-  p: number;
-  p_adjusted: number;
   wins: number;
   losses: number;
   ties: number;
@@ -55,7 +53,6 @@ export interface EvaluationReport {
   metrics: EvaluationMetric[];
   averages: Record<MethodId, MetricValues>;
   by_ratio: Record<MethodId, Record<string, Partial<MetricValues>>>;
-  friedman: Partial<Record<MetricId, { statistic: number; p: number }>>;
-  pairs: PairTest[];
+  pairs: PairComparison[];
   documents: EvaluationDocument[];
 }
